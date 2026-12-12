@@ -26,7 +26,11 @@ from lcd_backend import (
     subsample_frames,
 )
 
-APP_DIR = os.path.dirname(os.path.abspath(__file__))
+APP_DIR = (
+    os.path.dirname(os.path.abspath(sys.executable))
+    if getattr(sys, "frozen", False)
+    else os.path.dirname(os.path.abspath(__file__))
+)
 SETTINGS_FILE = os.path.join(APP_DIR, "settings.json")
 
 BG = "#12181B"

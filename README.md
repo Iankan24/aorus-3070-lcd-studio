@@ -1,6 +1,6 @@
 # AORUS LCD Studio · 320×170
 
-Aplicación de escritorio nativa para Windows (sin navegador, sin Gigabyte Control Center, sin RGB Fusion y sin DLLs propietarias) que unifica en una sola ventana:
+Aplicación de escritorio nativa para Windows (**portable standalone, sin navegador, sin Gigabyte Control Center, sin RGB Fusion y sin DLLs propietarias**) que unifica en una sola ventana:
 
 - **Editor visual 320×170** (basado en [LCD Fitter](https://github.com/Iankan24/iankan33)): recorte interactivo con zoom (`1×–4×`), modos *Recortar* / *Ajustar* / *Estirar*, *chroma key* con cuentagotas por clic y tolerancia, relleno de color de fondo, multiplicador de velocidad (`0.25×–3×`), recorte de rango de frames y vista previa animada en mockup `LCD EDGE VIEW`.
 - **Subida directa a la GPU por NVAPI** (basada en [aorus-3070-gif-loader](https://github.com/Iankan24/aorus-3070-gif-loader)): se comunica directo con `nvapi64.dll` (del driver de NVIDIA) por I²C a **100 kHz** seguros para tu **Gigabyte AORUS GeForce RTX 3070 MASTER** (`VEN_10DE&DEV_2484&SUBSYS_40691458`).
@@ -9,23 +9,34 @@ Acepta **GIFs animados**, **WebP** e **imágenes fijas (`PNG`, `JPG`, `BMP`)**, 
 
 ---
 
-## Requisitos
+## Capturas de pantalla
 
-- Windows x64 con driver oficial de NVIDIA instalado (`nvapi64.dll`).
-- Python 3.10+ (64 bits, con Tkinter incluido) y **una sola dependencia**:
+### Editor de encuadre, zoom y recorte de frames
+![Editor de encuadre y vista previa en vivo](docs/studio-crop.png)
+
+### Chroma key (quitar color de fondo) y velocidad
+![Chroma key y reemplazo de fondo](docs/studio-chroma.png)
+
+---
+
+## Descarga portable (Windows x64 — sin instalar Python)
+
+1. Entrá a la sección **[Releases](../../releases/latest)** de este repositorio.
+2. Descargá **`AORUS-LCD-Studio-win64.exe`** (o **`AORUS-LCD-Studio-win64-portable.zip`**).
+3. Hacé doble clic para abrirlo — no requiere instalar Python ni ninguna librería externa (solo tener instalado el driver oficial de NVIDIA).
+
+> El archivo `settings.json` con tus preferencias se guarda en la misma carpeta del ejecutable.
+
+---
+
+## Ejecutar desde código fuente (opcional)
+
+- Requisitos: Windows x64, driver NVIDIA (`nvapi64.dll`), Python 3.10+ (64 bits con Tkinter) y `Pillow`:
   ```powershell
   pip install -r requirements.txt
   ```
-
-## Uso rápido
-
-1. Instalá `Pillow`:
-   ```powershell
-   pip install -r requirements.txt
-   ```
-2. Hacé doble clic en `Abrir AORUS LCD Studio.bat` (o arrastrá un GIF/imagen encima del `.bat`, o ejecutá `pythonw studio.pyw`).
-3. Cargá tu archivo, encuadrá/editá en vivo mirando la vista previa del bisel `320×170`, y presioná **Subir directo al LCD** (o **Exportar archivo...** para guardarlo en tu PC).
-4. Una vez guardado en la memoria de la GPU, podés cerrar la ventana: no queda ningún proceso en segundo plano.
+- Abrí con doble clic `Abrir AORUS LCD Studio.bat` (o arrastrá un GIF/imagen encima, o ejecutá `pythonw studio.pyw`).
+- Una vez que subís y guardás en la memoria de la GPU, podés cerrar la ventana: no queda ningún proceso en segundo plano.
 
 ---
 
