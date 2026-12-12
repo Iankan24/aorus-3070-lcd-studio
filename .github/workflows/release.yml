@@ -53,9 +53,9 @@ jobs:
           Copy-Item dist\AORUS-LCD-Studio-win64.exe stage_zip\AORUS-LCD-Studio-win64.exe
           Copy-Item README.md, LICENSE stage_zip\
           Compress-Archive -Path stage_zip\* -DestinationPath release_assets\AORUS-LCD-Studio-win64-portable.zip -Force
-          Get-FileHash release_assets\* -Algorithm SHA256 |
-            ForEach-Object { "$($_.Hash.ToLower())  $(Split-Path $_.Path -Leaf)" } |
-            Out-File -FilePath release_assets\SHA256SUMS.txt -Encoding ascii
+          $hashes = Get-FileHash release_assets\*.exe, release_assets\*.zip -Algorithm SHA256 |
+            ForEach-Object { "$($_.Hash.ToLower())  $(Split-Path $_.Path -Leaf)" }
+          $hashes | Out-File -FilePath release_assets\SHA256SUMS.txt -Encoding ascii
 
       - name: Upload workflow artifacts
         uses: actions/upload-artifact@v4
