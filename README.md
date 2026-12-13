@@ -36,7 +36,17 @@ Acepta **GIFs animados**, **WebP** e **imágenes fijas (`PNG`, `JPG`, `BMP`)**, 
   pip install -r requirements.txt
   ```
 - Abrí con doble clic `Abrir AORUS LCD Studio.bat` (o arrastrá un GIF/imagen encima, o ejecutá `pythonw studio.pyw`).
-- Una vez que subís y guardás en la memoria de la GPU, podés cerrar la ventana: no queda ningún proceso en segundo plano.
+- Una vez que subís y guardás en la memoria de la GPU, podés cerrar la ventana: no queda ningún proceso en segundo plano. *(Nota: si tras un apagado completo vuelve al Chibi, ver más abajo.)*
+
+---
+
+## Notas importantes / Si vuelve a Chibi (`Mode 7`) tras cortar la corriente
+
+Aunque AORUS LCD Studio guarda tu GIF en el banco flash SPI de la GPU y deja seleccionado el `Mode 6`, el **firmware stock `F2.3` de Gigabyte** tiene un bug de arranque en frío: después de un apagado completo o corte de corriente de la fuente, el MCU puede pisar el modo guardado (`0x0000F800`) y volver a **Chibi (`Mode 7`)** (el GIF igual sigue en memoria).
+
+- **Sin tocar el firmware:** podés restaurar tu GIF reactivando el `Mode 6` con `AorusLcdController().set_mcu_mode(6)` o volviendo a subirlo desde la app.
+- **Solución definitiva:** flashear el firmware `F2.3` parchado basado en [Otm02/aorus-rtx3070-master-lcd-fix](https://github.com/Otm02/aorus-rtx3070-master-lcd-fix).
+  - **Atención si tu placa es rev 1.1 / MCU `HT32F12345` (`AP` de 41.812 B):** `Otm02` solo trae por defecto offsets para `AP1` (`HT32F12365`, 41.852 B, `IAP_ADDRESS1 = 70`). En tarjetas con `HT32F12345`, el bootloader responde en **`IAP_ADDRESS = 68` (`0x44`)**, los offsets desde `0x2572` van desplazados **`-0x24` bytes**, y si `Erase` falla con `rc=0x00000005` dejando el LCD sin responder en `0xC2`, alcanza con apagar Windows, cortar la fuente 1–2 minutos para descargar la SRAM del MCU y volver a encender (no se borra nada). Podés ver la tabla exacta de offsets para `AP` en [aorus-3070-lcd-loader](https://github.com/Iankan24/aorus-3070-lcd-loader#si-vuelve-a-chibi-mode-7-tras-apagar-o-cortar-la-corriente).
 
 ---
 
